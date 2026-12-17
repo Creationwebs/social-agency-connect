@@ -18,7 +18,7 @@ Stack: Next.js 16 (App Router), Supabase (Postgres, Auth, Storage) y Vercel.
 ## Puesta en marcha
 
 1. Crea un proyecto en [Supabase](https://supabase.com).
-2. En Supabase > SQL Editor, pega y ejecuta `supabase/migrations/20261216150000_init.sql`.
+2. En Supabase > SQL Editor, pega y ejecuta `los archivos de `supabase/migrations/`, en orden`.
 3. En Supabase > Authentication > URL Configuration:
    - Site URL: la URL de Vercel (por ejemplo `https://social-agency-connect.vercel.app`)
    - Redirect URLs: agrega `https://TU-URL/auth/callback` y `http://localhost:3000/auth/callback`
