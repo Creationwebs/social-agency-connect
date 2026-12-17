@@ -3,7 +3,9 @@ import { sendMagicLink } from "./actions";
 const ERRORS: Record<string, string> = {
   email: "Escribe tu correo.",
   envio: "No pudimos enviar el enlace. Intenta de nuevo.",
-  enlace: "El enlace expiró o no es válido. Pide uno nuevo.",
+  enlace: "El enlace expiró o ya se usó. Pide uno nuevo y ábrelo una sola vez.",
+  navegador:
+    "Abre el enlace en el mismo navegador donde lo pediste, o pide uno nuevo desde el navegador donde abres tu correo.",
 };
 
 export default async function LoginPage({
