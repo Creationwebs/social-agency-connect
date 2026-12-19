@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/auth"];
+const PUBLIC_PATHS = ["/login", "/auth", "/privacidad", "/terminos", "/eliminar-datos"];
 
 export async function updateSession(request: NextRequest) {
   // Si Supabase devuelve el código de acceso a otra ruta (por ejemplo a la
