@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
   const state = randomBytes(24).toString("base64url");
   const dialog = new URL(`https://www.facebook.com/${GRAPH_VERSION}/dialog/oauth`);
   dialog.searchParams.set("client_id", appId);
-  dialog.searchParams.set("redirect_uri", metaRedirectUri());
+  dialog.searchParams.set("redirect_uri", metaRedirectUri(origin));
   dialog.searchParams.set("state", state);
   dialog.searchParams.set("response_type", "code");
   // Facebook Login for Business usa una configuración (config_id);

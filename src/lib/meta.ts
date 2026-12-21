@@ -1,3 +1,5 @@
+import { siteUrl } from "@/lib/site-url";
+
 export const GRAPH_VERSION = "v26.0";
 export const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;
 
@@ -15,8 +17,8 @@ export const META_SCOPES = [
   "instagram_manage_insights",
 ];
 
-export function metaRedirectUri() {
-  return `${process.env.NEXT_PUBLIC_SITE_URL}/api/connect/meta/callback`;
+export function metaRedirectUri(origin: string) {
+  return `${siteUrl(origin)}/api/connect/meta/callback`;
 }
 
 export async function graphGet<T>(

@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
     const short = await graphGet<{ access_token: string }>("/oauth/access_token", {
       client_id: appId,
       client_secret: appSecret,
-      redirect_uri: metaRedirectUri(),
+      redirect_uri: metaRedirectUri(origin),
       code,
     });
     const long = await graphGet<{ access_token: string }>("/oauth/access_token", {
