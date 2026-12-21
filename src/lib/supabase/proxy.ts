@@ -11,10 +11,12 @@ const PUBLIC_PATHS = [
 ];
 
 export async function updateSession(request: NextRequest) {
-  // Si Supabase devuelve el código de acceso a otra ruta (por ejemplo a la
-  // Site URL), lo mandamos a /auth/callback para no perderlo.
+  // Si Supabase devuelve el código de acceso a una página (por ejemplo a la
+  // Site URL), lo mandamos a /auth/callback para no perderlo. Las rutas /api
+  // reciben sus propios códigos (Meta, Google, TikTok) y no se tocan.
   const code = request.nextUrl.searchParams.get("code");
-  if (code && !request.nextUrl.pathname.startsWith("/auth/")) {
+  const path = request.nextUrl.pathname;
+  if (code && !path.startsWith("/auth/") && !path.startsWith("/api/")) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth/callback";
     url.search = `?code=${encodeURIComponent(code)}`;
