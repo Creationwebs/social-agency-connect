@@ -11,6 +11,17 @@ const MESSAGES: Record<string, { text: string; ok?: boolean }> = {
   },
   meta_error: { text: "Meta rechazó la conexión. Revisa la configuración de la app y vuelve a intentar." },
   cliente: { text: "No encontramos ese cliente." },
+  youtube: { text: "Listo: se conectó el canal de YouTube.", ok: true },
+  gbp: { text: "Listo: se conectó el perfil de Google Business.", ok: true },
+  google_config: { text: "Falta configurar Google (GOOGLE_CLIENT_ID) en Vercel." },
+  google_cancelado: { text: "Se canceló la conexión con Google." },
+  google_estado: { text: "La conexión expiró. Intenta de nuevo." },
+  google_error: { text: "Google rechazó la conexión. Revisa la configuración y vuelve a intentar." },
+  youtube_sin_canal: { text: "Esa cuenta de Google no tiene canal de YouTube. Elige la cuenta del canal." },
+  gbp_pendiente: {
+    text: "Google todavía no aprueba el acceso a la API de Business Profile. Cuando llegue el correo de aprobación, vuelve a intentar.",
+  },
+  gbp_sin_perfil: { text: "Esa cuenta de Google no administra ningún perfil de empresa." },
 };
 
 const PLATFORM_LABEL: Record<string, string> = {
@@ -22,8 +33,6 @@ const PLATFORM_LABEL: Record<string, string> = {
 };
 
 const PENDING = [
-  { name: "YouTube", note: "Siguiente: conexión con Google" },
-  { name: "Google Business Profile", note: "Espera la aprobación de Google" },
   { name: "TikTok", note: "Espera la auditoría de TikTok" },
   { name: "Anuncios (Meta, Google, TikTok)", note: "Fase 5" },
 ];
@@ -89,11 +98,25 @@ export default async function ConnectionsPage({
             >
               <div className="flex items-center justify-between gap-4">
                 <h2 className="font-medium text-zinc-900">{c.name}</h2>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
                 <a
                   href={`/api/connect/meta/start?client=${c.id}`}
                   className="rounded-md bg-[#1877F2] px-3 py-1.5 text-sm font-medium text-white hover:opacity-90"
                 >
                   Conectar Facebook e Instagram
+                </a>
+                <a
+                  href={`/api/connect/google/start?client=${c.id}&product=youtube`}
+                  className="rounded-md bg-[#FF0000] px-3 py-1.5 text-sm font-medium text-white hover:opacity-90"
+                >
+                  Conectar YouTube
+                </a>
+                <a
+                  href={`/api/connect/google/start?client=${c.id}&product=gbp`}
+                  className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
+                >
+                  Conectar Google Business
                 </a>
               </div>
               {own.length > 0 ? (
